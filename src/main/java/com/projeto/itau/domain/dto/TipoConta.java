@@ -1,6 +1,6 @@
 package com.projeto.itau.domain.dto;
 
-public enum Conta {
+public enum TipoConta {
     CORRENTE,
     POUPANCA
 }

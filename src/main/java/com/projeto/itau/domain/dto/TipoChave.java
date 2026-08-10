@@ -1,6 +1,6 @@
 package com.projeto.itau.domain.dto;
 
-public enum Chave {
+public enum TipoChave {
     CPF,
     CNPJ,
     CELULAR,
