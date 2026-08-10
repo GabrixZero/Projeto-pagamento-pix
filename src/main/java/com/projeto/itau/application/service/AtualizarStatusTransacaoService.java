@@ -17,6 +17,7 @@ public class AtualizarStatusTransacaoService implements AtualizarStatusTransacao
         this.transacaoRepository = transacaoRepository;
     }
 
+    @Override
     public Transacao atualizarStatusTransacao(String id, AtualizarStatusTransacaoRequest request){
         Transacao transacao = transacaoRepository.findById(id)
                 .orElseThrow(() -> new TransacaoNaoEncontradaException(id));

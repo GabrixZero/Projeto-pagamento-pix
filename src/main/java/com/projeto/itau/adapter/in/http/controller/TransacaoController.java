@@ -1,9 +1,6 @@
 package com.projeto.itau.adapter.in.http.controller;
 
-import com.projeto.itau.application.port.in.AtualizarStatusTransacaoUseCase;
-import com.projeto.itau.application.port.in.BuscarTransacaoPorIdUseCase;
-import com.projeto.itau.application.port.in.CriarTransacaoUseCase;
-import com.projeto.itau.application.port.in.ListarTransacoesUseCase;
+import com.projeto.itau.application.port.in.*;
 import com.projeto.itau.domain.dto.AtualizarStatusTransacaoRequest;
 import com.projeto.itau.domain.dto.CriarTransacaoRequest;
 import com.projeto.itau.domain.entity.Transacao;
@@ -21,13 +18,16 @@ public class TransacaoController {
     private final ListarTransacoesUseCase listarTransacoesUseCase;
     private final CriarTransacaoUseCase criarTransacaoUseCase;
     private final AtualizarStatusTransacaoUseCase atualizarStatusTransacaoUseCase;
+    private final RemoverTransacaoUseCase removerTransacaoUseCase;
 
     public TransacaoController(BuscarTransacaoPorIdUseCase buscarTransacaoPorIdUseCase, ListarTransacoesUseCase listarTransacoesUseCase,
-                               CriarTransacaoUseCase criarTransacaoUseCase, AtualizarStatusTransacaoUseCase atualizarStatusTransacaoUseCase) {
+                               CriarTransacaoUseCase criarTransacaoUseCase, AtualizarStatusTransacaoUseCase atualizarStatusTransacaoUseCase,
+                               RemoverTransacaoUseCase removerTransacaoUseCase) {
         this.buscarTransacaoPorIdUseCase = buscarTransacaoPorIdUseCase;
         this.listarTransacoesUseCase = listarTransacoesUseCase;
         this.criarTransacaoUseCase = criarTransacaoUseCase;
         this.atualizarStatusTransacaoUseCase = atualizarStatusTransacaoUseCase;
+        this.removerTransacaoUseCase = removerTransacaoUseCase;
     }
 
     @GetMapping("/{id_transacao}")
@@ -52,5 +52,11 @@ public class TransacaoController {
     public ResponseEntity<Transacao> atualizarStatusTransacao(@PathVariable String id_transacao, @Valid @RequestBody AtualizarStatusTransacaoRequest request){
         Transacao transacao = atualizarStatusTransacaoUseCase.atualizarStatusTransacao(id_transacao, request);
         return ResponseEntity.ok(transacao);
+    }
+
+    @DeleteMapping("/{id_transacao}")
+    public ResponseEntity<Void> removerTransacao(@PathVariable String id_transacao){
+        removerTransacaoUseCase.removerTransacao(id_transacao);
+        return ResponseEntity.noContent().build();
     }
 }
