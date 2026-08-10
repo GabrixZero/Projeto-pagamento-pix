@@ -18,6 +18,7 @@ public class CriarTransacaoService implements CriarTransacaoUseCase {
         this.transacaoRepository = transacaoRepository;
     }
 
+    @Override
     public Transacao criarTransacao(CriarTransacaoRequest request){
         Transacao transacao = Transacao.builder()
                 .tipo_Chave(request.tipo_Chave())
