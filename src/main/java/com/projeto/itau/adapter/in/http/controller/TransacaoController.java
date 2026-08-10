@@ -1,26 +1,28 @@
 package com.projeto.itau.adapter.in.http.controller;
 
 import com.projeto.itau.application.port.in.BuscarTransacaoPorIdUseCase;
+import com.projeto.itau.application.port.in.CriarTransacaoUseCase;
 import com.projeto.itau.application.port.in.ListarTransacoesUseCase;
+import com.projeto.itau.domain.dto.CriarTransacaoRequest;
 import com.projeto.itau.domain.entity.Transacao;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/transacoes")
+@RequestMapping("/transacao")
 public class TransacaoController {
 
     private final BuscarTransacaoPorIdUseCase buscarTransacaoPorIdUseCase;
     private final ListarTransacoesUseCase listarTransacoesUseCase;
+    private final CriarTransacaoUseCase criarTransacaoUseCase;
 
-    public TransacaoController(BuscarTransacaoPorIdUseCase buscarTransacaoPorIdUseCase, ListarTransacoesUseCase listarTransacoesUseCase) {
+    public TransacaoController(BuscarTransacaoPorIdUseCase buscarTransacaoPorIdUseCase, ListarTransacoesUseCase listarTransacoesUseCase, CriarTransacaoUseCase criarTransacaoUseCase) {
         this.buscarTransacaoPorIdUseCase = buscarTransacaoPorIdUseCase;
         this.listarTransacoesUseCase = listarTransacoesUseCase;
+        this.criarTransacaoUseCase = criarTransacaoUseCase;
     }
 
     @GetMapping("/{id_transacao}")
@@ -33,6 +35,12 @@ public class TransacaoController {
     public ResponseEntity<List<Transacao>> listarTransacoes(){
         List<Transacao> transacoes = listarTransacoesUseCase.listarTransacoes();
         return ResponseEntity.ok(transacoes);
+    }
+
+    @PostMapping
+    public ResponseEntity<Transacao> criarTransacao(@Valid @RequestBody CriarTransacaoRequest request){
+        Transacao transacao = criarTransacaoUseCase.criarTransacao(request);
+        return ResponseEntity.status(201).body(transacao);
     }
 
 }
