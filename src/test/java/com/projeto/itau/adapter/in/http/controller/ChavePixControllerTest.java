@@ -1,6 +1,5 @@
 package com.projeto.itau.adapter.in.http.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.projeto.itau.application.port.in.AlterarChavePixUseCase;
 import com.projeto.itau.application.port.in.ConsultarChavePixPorIdUseCase;
 import com.projeto.itau.application.port.in.ConsultarChavePixUseCase;
@@ -17,10 +16,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -47,19 +47,19 @@ class ChavePixControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private ConsultarChavePixPorIdUseCase consultarChavePixPorIdUseCase;
 
-    @MockBean
+    @MockitoBean
     private ConsultarChavePixUseCase consultarChavePixUseCase;
 
-    @MockBean
+    @MockitoBean
     private IncluirChavePixUseCase incluirChavePixUseCase;
 
-    @MockBean
+    @MockitoBean
     private AlterarChavePixUseCase alterarChavePixUseCase;
 
-    @MockBean
+    @MockitoBean
     private InativarChavePixUseCase inativarChavePixUseCase;
 
     @Autowired
