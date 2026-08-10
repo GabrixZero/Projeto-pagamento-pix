@@ -1,10 +1,12 @@
 package com.projeto.itau.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.projeto.itau.domain.dto.Chave;
 import com.projeto.itau.domain.dto.Conta;
 import com.projeto.itau.domain.dto.Status;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,6 +20,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Transacao {
 
     @Id
@@ -30,6 +33,7 @@ public class Transacao {
     private Integer numero_Conta;
     private String nome_Titular;
     private String valor_Pagamento;
+    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss", timezone = "America/Sao_Paulo")
     private LocalDateTime data_Pagamento;
     private Status status_Pagamento;
 }
